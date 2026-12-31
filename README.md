@@ -1,6 +1,6 @@
 # CoreDigit X
 
-Next.js company site with a shared [project showcase](./app/components/Work.tsx) and [service catalogue](./app/components/Services.tsx). Construction Tracker and HireLens AI are personal projects, not client endorsements. Their previews are stored in `public/work`.
+Next.js company site with a shared [project showcase](./app/components/Work.tsx) and [service catalogue](./app/components/Services.tsx). The showcase includes Construction Tracker, HireLens AI, [DentaCare Pro](https://dental-clinic-mu-lake.vercel.app/) and [Serenity Shores Resort](https://hotel-cabana.vercel.app/booking). These are project examples, not client endorsements. Store 1280 × 800 WebP screenshots in `public/work`.
 
 The [Working with us section](./app/components/Collaboration.tsx) uses an illustrative [Unsplash photograph](https://images.unsplash.com/photo-1522071820081-009f0129c71c), not a client portrait. Use approved quotes and photos before adding testimonials.
 

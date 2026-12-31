@@ -25,7 +25,7 @@ export default function Home() {
       </section>
       <section id="work" className="wrap band">
         <Reveal className="section-title">
-          <div><span className="kicker">Personal projects</span><h2>Selected work.</h2></div>
+          <div><span className="kicker">Application showcase</span><h2>Selected work.</h2></div>
           <Link className="text-link" href="/Projects">Browse projects <ArrowRight size={18} /></Link>
         </Reveal>
         <Work />

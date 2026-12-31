@@ -6,9 +6,9 @@ export default function ProjectsPage() {
   return (
     <div className="wrap band">
       <div className="intro">
-        <span className="kicker">Personal projects</span>
+        <span className="kicker">Application showcase</span>
         <h1>Selected work.</h1>
-        <p>Explore two independent applications from our team, from tracking construction costs to finding the right candidate for a role.</p>
+        <p>Explore four independent projects spanning construction, recruitment, dental care and resort bookings.</p>
       </div>
       <Work filterable />
     </div>

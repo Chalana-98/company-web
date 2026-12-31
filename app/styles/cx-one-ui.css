@@ -79,6 +79,8 @@ button.action, a.action {
 .work-card { width: 100%; text-align: left; border-radius: 20px; }
 .screen { display: block; padding: 8% 7% 0; background: #bdcfff; border-radius: 20px; overflow: hidden; }
 .screen[data-category="Recruitment"] { background: #d6cbff; }
+.screen[data-category="Healthcare"] { background: #bce4e7; }
+.screen[data-category="Hospitality"] { background: #e9d7b7; }
 .screen img { width: 100%; border-radius: 9px 9px 0 0; box-shadow: 0 14px 45px #1c285541; transition: transform .35s; }
 .work-name { margin: 24px 0 12px; }
 .work-card:hover img { transform: translateY(-2%); }

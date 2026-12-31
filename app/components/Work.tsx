@@ -23,6 +23,22 @@ const projects = [
     solution: "HireLens uses semantic search to match skills to a role. Recruiters can review the evidence side by side and prepare interview questions before making their own assessment.",
     stack: ["Next.js", ".NET 8", "OpenAI", "Vector search"],
   },
+  {
+    title: "DentaCare Pro", category: "Healthcare", image: "/work/dentacare.webp",
+    url: "https://dental-clinic-mu-lake.vercel.app/",
+    summary: "Patients can compare dental treatments, check starting prices and book a clinic visit.",
+    challenge: "Before making an appointment, patients need to know what the clinic offers, how much a visit might cost and when they can come in.",
+    solution: "The clinic homepage pairs treatment descriptions with starting prices in Sri Lankan rupees. Patients can explore the practice, check opening hours and choose between booking online and calling the clinic.",
+    stack: ["Next.js", "Treatment directory", "Appointment booking"],
+  },
+  {
+    title: "Serenity Shores Resort", category: "Hospitality", image: "/work/serenity-shores.webp",
+    url: "https://hotel-cabana.vercel.app/booking",
+    summary: "Guests can compare beachfront cabanas by nightly rate, bedrooms and capacity before requesting a stay.",
+    challenge: "A group planning a holiday needs to find a retreat that fits everyone and check the details before sending a reservation request.",
+    solution: "The three-step booking flow brings dates, guest count and cabana options together. A stay summary keeps the selection visible as guests enter their details and review the request.",
+    stack: ["Next.js", "Cabana selection", "Reservation requests"],
+  },
 ];
 
 export default function Work({ filterable = false }: { filterable?: boolean }) {
@@ -38,7 +54,7 @@ export default function Work({ filterable = false }: { filterable?: boolean }) {
       <div className="work-grid">
         {projects.filter(project => filter === "All" || filter === project.category).map((project, index) => (
           <article key={project.title}>
-            <Reveal delay={index * 0.12}>
+            <Reveal delay={(index % 2) * 0.12}>
             <button className="work-card" onClick={() => setActive(project)} aria-haspopup="dialog"
               aria-label={`View ${project.title} case study`}>
               <span className="screen" data-category={project.category}>
@@ -57,7 +73,7 @@ export default function Work({ filterable = false }: { filterable?: boolean }) {
           <ModalHeader>{active.title}</ModalHeader>
           <ModalBody className="gap-4">
             <Image className="rounded-xl" src={active.image} alt={`${active.title} website`} width={1280} height={800} unoptimized />
-            <span className="kicker">Personal project / {active.category}</span>
+            <span className="kicker">Project showcase / {active.category}</span>
             <p>{active.challenge}</p><p>{active.solution}</p>
           </ModalBody>
           <ModalFooter><a className="action" href={active.url} target="_blank" rel="noopener noreferrer">
