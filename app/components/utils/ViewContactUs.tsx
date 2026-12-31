@@ -10,21 +10,7 @@ import {
   Select,
   SelectItem,
 } from "@nextui-org/react";
-import { Mail, Phone, MapPin, Send, X, MessageSquare } from "lucide-react";
-
-// Inline SVG icons — avoids deprecated lucide-react named exports
-const LinkedInIcon = () => (
-  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-const FBIcon = () => (
-  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
+import { Mail, Phone, MapPin, Send, X } from "lucide-react";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -74,15 +60,8 @@ const contactInfo = [
     icon: <MapPin size={18} />,
     label: "Location",
     value: "Nugegoda, Sri Lanka",
-    href: "#",
+    href: "https://www.google.com/maps/search/?api=1&query=Nugegoda%2C+Sri+Lanka",
   },
-];
-
-const socialLinks = [
-  { href: "https://linkedin.com", icon: <LinkedInIcon />, label: "LinkedIn" },
-  { href: "https://facebook.com", icon: <FBIcon />, label: "Facebook" },
-  { href: "https://wa.me/15550000000", icon: <MessageSquare size={16} />, label: "WhatsApp" },
-  { href: "mailto:hello@coredigitx.com", icon: <Mail size={16} />, label: "Email" },
 ];
 
 const EMPTY_FORM: FormState = {
@@ -138,6 +117,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <Modal
+      aria-label="Contact CoreDigit X"
       isOpen={isOpen}
       onOpenChange={handleClose}
       size="4xl"
@@ -154,11 +134,12 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
             <div className="grid grid-cols-1 lg:grid-cols-5 min-h-[600px]">
 
               {/* ── Left panel ──────────────────────────── */}
-              <div className="lg:col-span-2 bg-gradient-to-br from-primary via-primary/90 to-cyan-600 p-8 rounded-t-xl lg:rounded-l-xl lg:rounded-tr-none flex flex-col justify-between">
+              <div className="lg:col-span-2 bg-[#193fb7] p-5 lg:p-8 rounded-t-xl lg:rounded-l-xl lg:rounded-tr-none">
                 <div>
                   <button
+                    aria-label="Close contact form"
                     onClick={handleClose}
-                    className="mb-8 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                    className="mb-3 lg:mb-8 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
                   >
                     <X size={16} className="text-white" />
                   </button>
@@ -166,15 +147,14 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                   <p className="text-white/70 text-sm font-semibold uppercase tracking-widest mb-2">
                     Get In Touch
                   </p>
-                  <h2 className="text-3xl font-extrabold text-white tracking-tight leading-tight mb-4">
-                    Let&apos;s build something great together.
+                  <h2 className="text-2xl lg:text-3xl font-bold text-white tracking-tight leading-tight mb-4">
+                    Tell us what you need.
                   </h2>
-                  <p className="text-white/70 text-sm leading-relaxed mb-10">
-                    Fill in the form and our team will get back to you within 24 hours.
-                    We&apos;re excited to hear about your project!
+                  <p className="hidden lg:block text-white/90 text-sm leading-relaxed mb-10">
+                    Share your goals, timeline and any questions about the project.
                   </p>
 
-                  <div className="flex flex-col gap-5">
+                  <div className="hidden lg:flex flex-col gap-5">
                     {contactInfo.map((item) => (
                       <a key={item.label} href={item.href} className="flex items-center gap-4 group">
                         <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-white shrink-0 group-hover:bg-white/25 transition-colors">
@@ -189,24 +169,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                   </div>
                 </div>
 
-                <div className="mt-10 flex items-center gap-3">
-                  {socialLinks.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={s.label}
-                      className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    >
-                      {s.icon}
-                    </a>
-                  ))}
-                </div>
               </div>
 
               {/* ── Right panel ─────────────────────────── */}
-              <div className="lg:col-span-3 p-8 flex flex-col justify-center">
+              <div className="lg:col-span-3 min-w-0 p-5 lg:p-8 flex flex-col justify-center">
                 {submitted ? (
                   <div className="flex flex-col items-center justify-center text-center gap-6 py-12">
                     <div className="w-20 h-20 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 flex items-center justify-center">
